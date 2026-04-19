@@ -1,0 +1,21 @@
+# ---------------------------------------------------------
+# Question 2: Disentangler Auto-encoder Configuration
+# ---------------------------------------------------------
+
+model:
+  input_dim: 192        # Standard embedding size for lightweight ECAPA-TDNN
+  latent_dim: 128       # Bottleneck dimension
+  speaker_dim: 64       # First half of latent space (z_s)
+  environment_dim: 64   # Second half of latent space (z_e)
+
+training:
+  batch_size: 64
+  epochs: 50
+  learning_rate: 0.001
+  optimizer: "Adam"
+
+loss_weights:
+  reconstruction: 1.0   # Base MSE loss weight
+  swap_penalty: 0.5     # Weight for Nam et al. Baseline Swapping Trick
+  orthogonality: 0.5    # Weight for our explicitly improved Cosine penalty
+  consistency: 1.0      # Weight for our explicitly improved clustering penalty
